@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF6E9">
+<title>Danny Games</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#FFF6E9;color:#2C2C2A;font-family:'Nunito',system-ui,sans-serif;font-size:15px;line-height:1.35;-webkit-tap-highlight-color:transparent}
+h1,h2,.num{font-family:'Fredoka',system-ui,sans-serif;font-weight:500}
+.wrap{max-width:440px;margin:0 auto;padding:0 16px 28px}
+header{padding:18px 0 6px;text-align:center}
+h1{font-size:30px;margin:0}
+.need{background:#fff;border:1px solid #E4DFD3;border-radius:18px;padding:10px 14px;margin:8px 0 12px}
+.need summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.need summary::-webkit-details-marker{display:none}
+.need summary::after{content:"+";font-family:'Fredoka',sans-serif;font-size:20px;line-height:1}
+.need[open] summary::after{content:"-"}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#FAEEDA;color:#412402;border-radius:999px;padding:2px 10px;font-size:13px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:#fff;border:1px solid #E4DFD3;border-radius:22px;padding:14px}
+.door{all:unset;display:block;aspect-ratio:3/4;border-radius:16px;position:relative;cursor:pointer;perspective:600px;background:#FFF6E9}
+.panel{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;transform-origin:left center;transition:transform .55s ease}
+.panel .num{font-size:34px}
+.knob{position:absolute;right:11px;top:52%;width:9px;height:9px;border-radius:50%}
+.door.opened .panel{transform:rotateY(-38deg)}
+.door.swing .panel{transform:rotateY(-78deg)}
+.door.locked .panel{opacity:.45}
+.door:focus-visible{outline:3px solid #185FA5;outline-offset:2px}
+.pink .panel{background:#ED93B1;color:#4B1528}.pink .knob{background:#72243E}
+.yellow .panel{background:#FAC775;color:#412402}.yellow .knob{background:#854F0B}
+.mint .panel{background:#5DCAA5;color:#04342C}.mint .knob{background:#085041}
+.blue .panel{background:#85B7EB;color:#042C53}.blue .knob{background:#0C447C}
+.lav .panel{background:#AFA9EC;color:#26215C}.lav .knob{background:#3C3489}
+.msg{text-align:center;min-height:22px;margin:10px 0 0;color:#5F5E5A;font-weight:600}
+#back{display:block;margin:12px auto 10px;font:600 15px 'Nunito',system-ui,sans-serif;color:#2C2C2A;background:#fff;border:1px solid #E4DFD3;border-radius:999px;padding:8px 18px;cursor:pointer}
+.card{background:#fff;border:1px solid #E4DFD3;border-radius:22px;overflow:hidden}
+.top{display:flex;align-items:center;padding:7px 14px}
+.top .num{font-size:17px}
+.media{background:#F1EFE8;aspect-ratio:16/9;display:block;width:100%}
+.media.tall{aspect-ratio:16/10}
+.media.tall.playing{aspect-ratio:9/13}
+.media.tall img{object-position:center 45%}
+.play{all:unset;display:block;width:100%;height:100%;position:relative;cursor:pointer}
+.pb{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(255,255,255,.92)}
+.pb::after{content:"";position:absolute;left:27px;top:20px;border-left:22px solid #2C2C2A;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.media img,.media iframe{width:100%;height:100%;display:block;border:0;object-fit:cover}
+.body{padding:10px 14px 12px}
+h2{font-size:19px;margin:0 0 6px}
+.tag{display:inline-block;font-weight:700;font-size:12px;padding:1px 10px;border-radius:999px;margin-bottom:3px}
+ul,ol{margin:0 0 8px;padding-left:20px}
+.src{display:block;border-top:1px solid #E4DFD3;padding-top:8px;font-size:14px;color:#185FA5;font-weight:600;text-decoration:none}
+.card.pink .top{background:#ED93B1;color:#4B1528}.card.pink .tag{background:#F4C0D1;color:#4B1528}
+.card.yellow .top{background:#FAC775;color:#412402}.card.yellow .tag{background:#FAEEDA;color:#412402}
+.card.mint .top{background:#5DCAA5;color:#04342C}.card.mint .tag{background:#9FE1CB;color:#04342C}
+.card.blue .top{background:#85B7EB;color:#042C53}.card.blue .tag{background:#B5D4F4;color:#042C53}
+.card.lav .top{background:#AFA9EC;color:#26215C}.card.lav .tag{background:#CECBF6;color:#26215C}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.panel{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Danny Games</h1></header>
+
+<section id="home">
+<details class="need" open>
+<summary>Have handy this month</summary>
+<div class="chips">
+<span class="chip">Treats and kibble</span>
+<span class="chip">Peanut butter</span>
+<span class="chip">Kong</span>
+<span class="chip">Muffin tin</span>
+<span class="chip">Tennis balls</span>
+<span class="chip">Three nesting boxes</span>
+<span class="chip">Cardboard box</span>
+<span class="chip">Packing paper</span>
+<span class="chip">Paper towel roll</span>
+<span class="chip">Egg carton</span>
+<span class="chip">Empty milk carton</span>
+<span class="chip">Old towel</span>
+<span class="chip">Bin of soft toys</span>
+<span class="chip">Three cups</span>
+<span class="chip">A chew</span>
+</div>
+</details>
+<div class="doors" id="doors"></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</section>
+
+<section id="view" hidden>
+<button id="back" type="button">&#8592; Back to doors</button>
+<div id="cardslot"></div>
+</section>
+</div>
+
+<script>
+(function(){
+var YT="https://www.youtube.com/embed/";
+var ASPCA="https://www.aspca.org/pet-care/dog-care/canine-diy-enrichment";
+var IMG="https://www.aspca.org/sites/default/files/dog_diy_enrichment_ideas_";
+var C={
+1:{c:"pink",t:"Muffin tin puzzle",m:{img:IMG+"muffin-tin-puzzle.jpg",alt:"Muffin tin with tennis balls covering the cups"},need:["Muffin tin","Tennis balls or other toys","Kibble"],how:["Put kibble in a few of the cups.","Cover each filled cup with a ball or toy."],src:[ASPCA,"See it at ASPCA"]},
+2:{c:"yellow",t:"Nesting box puzzle",m:{img:IMG+"box-puzzle.jpg",alt:"Three cardboard boxes nested inside one another"},need:["Three boxes that fit inside each other","Smelly treats"],how:["Put the treats in the smallest box.","Fold the top closed."],src:[ASPCA,"See it at ASPCA"]},
+3:{c:"lav",t:"Paper roll puzzle",m:{img:IMG+"paper-roll-puzzle.jpg",alt:"Paper roll with folded ends"},need:["Toilet paper or paper towel roll","Treats"],how:["Fold one end of the roll closed.","Drop treats inside.","Fold the other end closed."],src:[ASPCA,"See it at ASPCA"]},
+4:{c:"mint",t:"Find it",m:{img:IMG+"scent-games.jpg",alt:"Dog sniffing for treats"},need:["Treats"],how:["Say \"find it\" and toss a treat near him.","Praise him when he finds it.","Toss farther each time.","Later, hide treats for him to find."],src:[ASPCA,"See it at ASPCA"]},
+5:{c:"blue",t:"Towel treat roll",m:{frame:YT+"7hrKZJnUnb0",title:"Towel treats video from Dogs Trust"},need:["Old towel, blanket, or t-shirt","Kibble or treats"],how:["Sprinkle treats over the towel.","Roll it up.","Let him work it open."],src:["https://dogstrust.ie/dog-advice/life-with-your-dog/enrichment/towel-treats","See it at Dogs Trust Ireland"]},
+6:{c:"yellow",t:"Egg carton treat box",m:{still:"egg.jpg",alt:"Dog nosing a closed egg carton",play:YT+"vX56MLtZ820?autoplay=1",tall:1},need:["Cardboard egg carton","Treats"],how:["Drop treats into the cups.","Close the lid.","Set it on the floor for him."],src:["https://youtube.com/shorts/vX56MLtZ820","See it at Golden Pup Mika (first clip)"]},
+7:{c:"pink",t:"Milk carton kibble shaker",m:{still:"milk.jpg",alt:"Kibble being poured into a milk carton",play:YT+"vX56MLtZ820?start=19&autoplay=1",tall:1},need:["Empty milk carton","Kibble"],how:["Pour kibble into the empty carton through the spout.","Set it on the floor.","Let him knock it around to get the kibble out."],src:["https://www.youtube.com/watch?v=vX56MLtZ820&t=19s","See it at Golden Pup Mika (0:19)"]},
+8:{c:"blue",t:"Toy bin treat hunt",m:{still:"bin.jpg",alt:"Treats sprinkled over a bin of toys",play:YT+"vX56MLtZ820?start=39&autoplay=1",tall:1},need:["Bin of soft toys","Treats"],how:["Sprinkle treats over the toys in the bin.","Let him dig for them."],src:["https://www.youtube.com/watch?v=vX56MLtZ820&t=39s","See it at Golden Pup Mika (0:39)"]},
+9:{c:"lav",t:"Stuffed Kong",m:{still:"kong.jpg",alt:"Kong being stuffed on a counter",play:YT+"G8kEKjf-WsM?start=186&autoplay=1"},need:["Kong","Peanut butter","Kibble or biscuit pieces"],how:["First time: smear a little peanut butter at the opening.","Next: push the filling deeper and add kibble or biscuit pieces.","Once he's good at it: pack it full and freeze it."],src:["https://www.youtube.com/watch?v=G8kEKjf-WsM&t=186s","See it at The Kind Canine (3:06)"]},
+10:{c:"pink",t:"Cup game",m:{img:"https://www.pdsa.org.uk/media/10156/kirk-3-min.gif",alt:"Dog choosing between three cups"},need:["Three cups","Treats"],how:["Put a treat under one cup and reward him for nosing it.","Help him learn to tip the cup over.","Hide a treat under one of three cups and let him find it.","Once he's good at it, shuffle the cups."],src:["https://www.pdsa.org.uk/what-we-do/blog/how-to-teach-your-dog-the-cup-game","See it at PDSA"]},
+11:{c:"mint",t:"Box of packing paper",m:{frame:YT+"X1QQBo5xhNs",title:"Preventive Vet video, box and packing paper"},need:["Cardboard box","Packing paper","Kibble or treats"],how:["Wad up packing paper inside the box.","Drop kibble or treats in.","Let him search."],src:["https://www.preventivevet.com/dogs/dog-enrichment-toys-games-and-more","See it at Preventive Vet"]},
+12:{c:"yellow",t:"Frozen treat bowl",m:{img:"https://www.wihumane.org/wp-content/uploads/2026/03/Frozen-Kong-2.jpg",alt:"Kongs and toys in a bowl with frozen treats"},need:["Dog dish","Treats and kibble","Toys","A chew or a filled Kong","Water"],how:["Put the treats, kibble, toys, and chew in the dish.","Pour in water, leaving the tops poking out.","Freeze until solid.","Pop it out of the dish and serve it on a floor that's easy to clean."],src:["https://www.wihumane.org/frozen-bowl-diy","See it at Wisconsin Humane Society"]}
+};
+var ORDER=[7,2,11,5,9,1,12,4,8,3,10,6];
+var KEY="dannyGamesOpened2026";
+var testAll=/[?&]unlock=all/.test(location.search);
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function getOpened(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return [];}}
+function setOpened(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function unlockDate(n){return new Date(2026,11,13+n);}
+function unlocked(n){return testAll||new Date()>=unlockDate(n);}
+var doorsEl=document.getElementById("doors"),msg=document.getElementById("msg"),home=document.getElementById("home"),view=document.getElementById("view"),slot=document.getElementById("cardslot");
+function drawDoors(){
+doorsEl.textContent="";
+var opened=getOpened();
+ORDER.forEach(function(n){
+var b=el("button","door "+C[n].c);b.type="button";b.dataset.n=n;
+var p=el("span","panel");p.appendChild(el("span","num",String(n)));p.appendChild(el("span","knob"));b.appendChild(p);
+if(opened.indexOf(n)>-1){b.classList.add("opened");b.setAttribute("aria-label","Door "+n+", opened");}
+else if(!unlocked(n)){b.classList.add("locked");b.setAttribute("aria-label","Door "+n+", not open yet");}
+else{b.setAttribute("aria-label","Door "+n);}
+doorsEl.appendChild(b);
+});
+}
+function list(tag,items){var l=el(tag);items.forEach(function(i){l.appendChild(el("li",null,i));});return l;}
+function drawCard(n){
+var d=C[n];slot.textContent="";
+var card=el("article","card "+d.c);
+var top=el("div","top");top.appendChild(el("span","num","Door "+n));card.appendChild(top);
+var media=el("div","media"+(d.m.tall?" tall":""));
+if(d.m.img){var i=el("img");i.src=d.m.img;i.alt=d.m.alt;media.appendChild(i);}
+else if(d.m.frame){var f=el("iframe");f.src=d.m.frame;f.title=d.m.title;f.allow="encrypted-media; picture-in-picture";f.allowFullscreen=true;media.appendChild(f);}
+else{var pl=el("button","play");pl.type="button";pl.setAttribute("aria-label","Play video");pl.dataset.src=d.m.play;var s=el("img");s.src=d.m.still;s.alt=d.m.alt;pl.appendChild(s);pl.appendChild(el("span","pb"));media.appendChild(pl);}
+card.appendChild(media);
+var body=el("div","body");
+body.appendChild(el("h2",null,d.t));
+body.appendChild(el("span","tag","You need"));body.appendChild(list("ul",d.need));
+body.appendChild(el("span","tag","How"));body.appendChild(list("ol",d.how));
+var a=el("a","src",d.src[1]);a.href=d.src[0];a.target="_blank";a.rel="noopener";body.appendChild(a);
+card.appendChild(body);slot.appendChild(card);
+}
+function route(){
+var m=location.hash.match(/^#door(\d+)$/);var n=m?parseInt(m[1],10):0;
+if(n&&C[n]&&(unlocked(n)||getOpened().indexOf(n)>-1)){drawCard(n);home.hidden=true;view.hidden=false;}
+else{slot.textContent="";view.hidden=true;home.hidden=false;drawDoors();}
+window.scrollTo(0,0);
+}
+doorsEl.addEventListener("click",function(e){
+var b=e.target.closest(".door");if(!b)return;
+var n=parseInt(b.dataset.n,10);msg.textContent="";
+if(b.classList.contains("locked")){
+msg.textContent="Door "+n+" opens "+unlockDate(n).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});return;}
+var opened=getOpened();
+if(opened.indexOf(n)===-1){opened.push(n);setOpened(opened);b.classList.add("swing");setTimeout(function(){location.hash="door"+n;},620);}
+else{location.hash="door"+n;}
+});
+document.addEventListener("click",function(e){
+var p=e.target.closest(".play");
+if(p){var f=document.createElement("iframe");f.src=p.dataset.src;f.title="Video";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;if(p.parentNode.classList.contains("tall"))p.parentNode.classList.add("playing");p.replaceWith(f);return;}
+if(e.target.closest("#back")){location.hash="";}
+});
+window.addEventListener("hashchange",route);
+route();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+})();
+</script>
+</body>
+</html>
