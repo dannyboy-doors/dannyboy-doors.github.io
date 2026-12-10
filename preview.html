@@ -15,12 +15,15 @@ h1,h2,.num{font-family:'Fredoka',system-ui,sans-serif;font-weight:500}
 header{padding:28px 20px 8px;text-align:center}
 h1{font-size:34px;margin:0}
 .sub{color:#5F5E5A;margin:4px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;max-width:1120px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;align-items:start;max-width:1120px;margin:0 auto;padding:20px}
 .card{background:#fff;border:1px solid #E4DFD3;border-radius:22px;overflow:hidden}
 .top{display:flex;align-items:center;padding:12px 18px}
 .num{font-size:20px}
 .media{background:#F1EFE8;aspect-ratio:16/10;display:block;width:100%}
 .media.tall{aspect-ratio:9/12}
+.play{all:unset;display:block;width:100%;height:100%;position:relative;cursor:pointer}
+.pb{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(255,255,255,.92)}
+.pb::after{content:"";position:absolute;left:27px;top:20px;border-left:22px solid #2C2C2A;border-top:14px solid transparent;border-bottom:14px solid transparent}
 .media img,.media iframe{width:100%;height:100%;display:block;border:0;object-fit:cover}
 .body{padding:16px 18px 18px}
 h2{font-size:23px;margin:0 0 12px}
@@ -110,7 +113,7 @@ li{margin:2px 0}
 
 <article class="card pink">
 <div class="top"><span class="num">Door 6</span></div>
-<div class="media tall"><iframe src="https://www.youtube.com/embed/vX56MLtZ820" title="Golden Pup Mika short, egg carton part" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<div class="media tall"><button class="play" type="button" data-src="https://www.youtube.com/embed/vX56MLtZ820?autoplay=1" aria-label="Play video"><img src="egg.jpg" alt="Dog nosing a closed egg carton"><span class="pb" aria-hidden="true"></span></button></div>
 <div class="body">
 <h2>Egg carton treat box</h2>
 <span class="tag">You need</span>
@@ -123,7 +126,7 @@ li{margin:2px 0}
 
 <article class="card yellow">
 <div class="top"><span class="num">Door 7</span></div>
-<div class="media tall"><iframe src="https://www.youtube.com/embed/vX56MLtZ820?start=19" title="Golden Pup Mika short, milk carton part" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<div class="media tall"><button class="play" type="button" data-src="https://www.youtube.com/embed/vX56MLtZ820?start=19&autoplay=1" aria-label="Play video"><img src="milk.jpg" alt="Kibble being poured into a milk carton"><span class="pb" aria-hidden="true"></span></button></div>
 <div class="body">
 <h2>Milk carton kibble shaker</h2>
 <span class="tag">You need</span>
@@ -136,7 +139,7 @@ li{margin:2px 0}
 
 <article class="card mint">
 <div class="top"><span class="num">Door 8</span></div>
-<div class="media tall"><iframe src="https://www.youtube.com/embed/vX56MLtZ820?start=39" title="Golden Pup Mika short, toy bin part" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<div class="media tall"><button class="play" type="button" data-src="https://www.youtube.com/embed/vX56MLtZ820?start=39&autoplay=1" aria-label="Play video"><img src="bin.jpg" alt="Treats sprinkled over a bin of toys"><span class="pb" aria-hidden="true"></span></button></div>
 <div class="body">
 <h2>Toy bin treat hunt</h2>
 <span class="tag">You need</span>
@@ -149,7 +152,7 @@ li{margin:2px 0}
 
 <article class="card blue">
 <div class="top"><span class="num">Door 9</span></div>
-<div class="media"><iframe src="https://www.youtube.com/embed/G8kEKjf-WsM?start=186" title="The Kind Canine video, stuffed Kong part" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<div class="media"><button class="play" type="button" data-src="https://www.youtube.com/embed/G8kEKjf-WsM?start=186&autoplay=1" aria-label="Play video"><img src="kong.jpg" alt="Kong being stuffed on a counter"><span class="pb" aria-hidden="true"></span></button></div>
 <div class="body">
 <h2>Stuffed Kong</h2>
 <span class="tag">You need</span>
@@ -162,7 +165,7 @@ li{margin:2px 0}
 
 <article class="card lav">
 <div class="top"><span class="num">Door 10</span></div>
-<div class="media"><iframe src="https://www.youtube.com/embed/G8kEKjf-WsM?start=368" title="The Kind Canine video, licky mat part" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<div class="media"><button class="play" type="button" data-src="https://www.youtube.com/embed/G8kEKjf-WsM?start=368&autoplay=1" aria-label="Play video"><img src="licky.jpg" alt="The Kind Canine host with the word lickimat"><span class="pb" aria-hidden="true"></span></button></div>
 <div class="body">
 <h2>Licky mat</h2>
 <span class="tag">You need</span>
@@ -203,5 +206,8 @@ li{margin:2px 0}
 </article>
 
 </main>
+<script>
+document.querySelectorAll(".play").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src=b.dataset.src;f.title="Video";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;b.replaceWith(f);});});
+</script>
 </body>
 </html>
