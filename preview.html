@@ -45,6 +45,13 @@ li{margin:0}
 .door.mint{background:#5DCAA5;color:#04342C}.door.mint .knob{background:#085041}
 .door.blue{background:#85B7EB;color:#042C53}.door.blue .knob{background:#0C447C}
 .door.lav{background:#AFA9EC;color:#26215C}.door.lav .knob{background:#3C3489}
+.grid .card{display:none}
+.grid .card.open{display:block}
+body.viewing .closed,body.viewing .sub{display:none}
+body.viewing .grid{display:block;max-width:440px;padding-top:8px}
+#back{display:none;margin:10px auto 0;font:600 15px 'Nunito',system-ui,sans-serif;color:#2C2C2A;background:#fff;border:1px solid #E4DFD3;border-radius:999px;padding:8px 18px;cursor:pointer}
+body.viewing #back{display:block}
+body.viewing header{padding-bottom:0}
 .pink .top{background:#ED93B1;color:#4B1528}.pink .tag{background:#F4C0D1;color:#4B1528}
 .yellow .top{background:#FAC775;color:#412402}.yellow .tag{background:#FAEEDA;color:#412402}
 .mint .top{background:#5DCAA5;color:#04342C}.mint .tag{background:#9FE1CB;color:#04342C}
@@ -55,10 +62,9 @@ li{margin:0}
 <body>
 <header>
 <h1>Danny Games</h1>
-<p class="sub">Preview: doors closed, then all 12 cards</p>
+<p class="sub">Tap a door</p>
 </header>
 <section class="closed">
-<h2 class="sec">Doors closed</h2>
 <div class="doors">
 <a class="door pink" href="#door7"><span class="num">7</span><span class="knob"></span></a>
 <a class="door yellow" href="#door2"><span class="num">2</span><span class="knob"></span></a>
@@ -74,7 +80,7 @@ li{margin:0}
 <a class="door yellow" href="#door6"><span class="num">6</span><span class="knob"></span></a>
 </div>
 </section>
-<h2 class="sec">Doors open</h2>
+<button id="back" type="button">&#8592; Back to doors</button>
 <main class="grid">
 
 <article class="card pink" id="door1">
@@ -234,8 +240,32 @@ li{margin:0}
 </article>
 
 </main>
+
 <script>
-document.querySelectorAll(".play").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src=b.dataset.src;f.title="Video";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;if(b.parentNode.classList.contains("tall"))b.parentNode.classList.add("playing");b.replaceWith(f);});});
+(function(){
+var cards=document.querySelectorAll(".card");
+var saved={};
+cards.forEach(function(c){saved[c.id]=c.querySelector(".media").outerHTML;});
+function show(){
+var id=location.hash.slice(1);
+var target=id?document.getElementById(id):null;
+cards.forEach(function(c){
+c.classList.remove("open");
+var m=c.querySelector(".media");
+if(m.outerHTML!==saved[c.id]){m.outerHTML=saved[c.id];}
+});
+if(target&&target.classList.contains("card")){target.classList.add("open");document.body.classList.add("viewing");}
+else{document.body.classList.remove("viewing");}
+window.scrollTo(0,0);
+}
+document.addEventListener("click",function(e){
+var b=e.target.closest(".play");
+if(b){var f=document.createElement("iframe");f.src=b.dataset.src;f.title="Video";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;if(b.parentNode.classList.contains("tall"))b.parentNode.classList.add("playing");b.replaceWith(f);return;}
+if(e.target.closest("#back")){location.hash="";}
+});
+window.addEventListener("hashchange",show);
+show();
+})();
 </script>
 </body>
 </html>
