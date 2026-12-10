@@ -34,7 +34,6 @@ h1{font-size:30px;margin:0}
 .knob{position:absolute;right:11px;top:52%;width:9px;height:9px;border-radius:50%}
 .door.opened .panel{transform:rotateY(-38deg)}
 .door.swing .panel{transform:rotateY(-78deg)}
-.door.locked .panel{opacity:.45}
 .door:focus-visible{outline:3px solid #185FA5;outline-offset:2px}
 .pink .panel{background:#ED93B1;color:#4B1528}.pink .knob{background:#72243E}
 .yellow .panel{background:#FAC775;color:#412402}.yellow .knob{background:#854F0B}
@@ -42,7 +41,8 @@ h1{font-size:30px;margin:0}
 .blue .panel{background:#85B7EB;color:#042C53}.blue .knob{background:#0C447C}
 .lav .panel{background:#AFA9EC;color:#26215C}.lav .knob{background:#3C3489}
 .msg{text-align:center;min-height:22px;margin:10px 0 0;color:#5F5E5A;font-weight:600}
-#back{display:block;margin:12px auto 10px;font:600 15px 'Nunito',system-ui,sans-serif;color:#2C2C2A;background:#fff;border:1px solid #E4DFD3;border-radius:999px;padding:8px 18px;cursor:pointer}
+.bar{display:flex;justify-content:center;gap:8px;margin:12px 0 10px}
+#back,#shut{font:600 15px 'Nunito',system-ui,sans-serif;color:#2C2C2A;background:#fff;border:1px solid #E4DFD3;border-radius:999px;padding:8px 16px;cursor:pointer}
 .card{background:#fff;border:1px solid #E4DFD3;border-radius:22px;overflow:hidden}
 .top{display:flex;align-items:center;padding:7px 14px}
 .top .num{font-size:17px}
@@ -98,7 +98,7 @@ ul,ol{margin:0 0 8px;padding-left:20px}
 </section>
 
 <section id="view" hidden>
-<button id="back" type="button">&#8592; Back to doors</button>
+<div class="bar"><button id="back" type="button">&#8592; Back to doors</button><button id="shut" type="button">Close this door</button></div>
 <div id="cardslot"></div>
 </section>
 </div>
@@ -124,12 +124,10 @@ var C={
 };
 var ORDER=[7,2,11,5,9,1,12,4,8,3,10,6];
 var KEY="dannyGamesOpened2026";
-var testAll=/[?&]unlock=all/.test(location.search);
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function getOpened(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return [];}}
 function setOpened(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
-function unlockDate(n){return new Date(2026,11,13+n);}
-function unlocked(n){return testAll||new Date()>=unlockDate(n);}
+var current=0;
 var doorsEl=document.getElementById("doors"),msg=document.getElementById("msg"),home=document.getElementById("home"),view=document.getElementById("view"),slot=document.getElementById("cardslot");
 function drawDoors(){
 doorsEl.textContent="";
@@ -138,7 +136,6 @@ ORDER.forEach(function(n){
 var b=el("button","door "+C[n].c);b.type="button";b.dataset.n=n;
 var p=el("span","panel");p.appendChild(el("span","num",String(n)));p.appendChild(el("span","knob"));b.appendChild(p);
 if(opened.indexOf(n)>-1){b.classList.add("opened");b.setAttribute("aria-label","Door "+n+", opened");}
-else if(!unlocked(n)){b.classList.add("locked");b.setAttribute("aria-label","Door "+n+", not open yet");}
 else{b.setAttribute("aria-label","Door "+n);}
 doorsEl.appendChild(b);
 });
@@ -162,15 +159,13 @@ card.appendChild(body);slot.appendChild(card);
 }
 function route(){
 var m=location.hash.match(/^#door(\d+)$/);var n=m?parseInt(m[1],10):0;
-if(n&&C[n]&&(unlocked(n)||getOpened().indexOf(n)>-1)){drawCard(n);home.hidden=true;view.hidden=false;}
-else{slot.textContent="";view.hidden=true;home.hidden=false;drawDoors();}
+if(n&&C[n]){current=n;drawCard(n);home.hidden=true;view.hidden=false;}
+else{current=0;slot.textContent="";view.hidden=true;home.hidden=false;drawDoors();}
 window.scrollTo(0,0);
 }
 doorsEl.addEventListener("click",function(e){
 var b=e.target.closest(".door");if(!b)return;
 var n=parseInt(b.dataset.n,10);msg.textContent="";
-if(b.classList.contains("locked")){
-msg.textContent="Door "+n+" opens "+unlockDate(n).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});return;}
 var opened=getOpened();
 if(opened.indexOf(n)===-1){opened.push(n);setOpened(opened);b.classList.add("swing");setTimeout(function(){location.hash="door"+n;},620);}
 else{location.hash="door"+n;}
@@ -178,6 +173,7 @@ else{location.hash="door"+n;}
 document.addEventListener("click",function(e){
 var p=e.target.closest(".play");
 if(p){var f=document.createElement("iframe");f.src=p.dataset.src;f.title="Video";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;if(p.parentNode.classList.contains("tall"))p.parentNode.classList.add("playing");p.replaceWith(f);return;}
+if(e.target.closest("#shut")){setOpened(getOpened().filter(function(x){return x!==current;}));location.hash="";return;}
 if(e.target.closest("#back")){location.hash="";}
 });
 window.addEventListener("hashchange",route);

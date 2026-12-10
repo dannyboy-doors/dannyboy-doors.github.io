@@ -1,4 +1,4 @@
-const CACHE = "danny-games-v1";
+const CACHE = "danny-games-v2";
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(self.clients.claim()); });
 self.addEventListener("fetch", e => {
